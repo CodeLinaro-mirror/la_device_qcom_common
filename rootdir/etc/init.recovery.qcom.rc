@@ -44,6 +44,18 @@ on property:ro.boot.usbcontroller=* && property:ro.boot.hwversion=3
     write /sys/devices/platform/soc/a400000.hsusb/mode peripheral
     setprop sys.usb.controller ${ro.boot.usbcontroller}
 
+on property:vendor.usb.controller=* && property:ro.boot.hwversion=4
+    write /sys/devices/platform/soc/a600000.hsusb/mode host
+    write /sys/devices/platform/soc/a400000.hsusb/mode peripheral
+    setprop vendor.usb.rncdc.dvsample.controller ${vendor.usb.controller}
+    setprop sys.usb.controller ${vendor.usb.rncdc.dvsample.controller}
+
+on property:vendor.usb.controller=* && property:ro.boot.hwversion=5
+    write /sys/devices/platform/soc/a600000.hsusb/mode host
+    write /sys/devices/platform/soc/a400000.hsusb/mode peripheral
+    setprop vendor.usb.rncdc.dvsample.controller ${vendor.usb.controller}
+    setprop sys.usb.controller ${vendor.usb.rncdc.dvsample.controller}
+
 on property:ro.boot.usbcontroller=*
     setprop sys.usb.controller ${ro.boot.usbcontroller}
     write /sys/class/udc/${ro.boot.usbcontroller}/device/../mode peripheral
