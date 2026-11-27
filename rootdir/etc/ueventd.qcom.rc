@@ -340,6 +340,10 @@ subsystem mem_buf_vm
 
 # sensors
 /dev/sensors              0660   system     system
+/dev/i2c-6                0660   system     system
+/dev/i2c-8                0660   system     system
+/dev/gpiochip0            0660   system     system
+/dev/qsh_bridge           0660   system     system
 /sys/devices/i2c-12/12-*  pollrate_ms 0664 system system
 /sys/devices/f9925000.i2c/i2c-0/0-*                 enable         0660    input    system
 /sys/devices/f9925000.i2c/i2c-0/0-*                 poll_delay     0660    input    system
